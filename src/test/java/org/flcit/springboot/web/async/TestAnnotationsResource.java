@@ -18,7 +18,8 @@ package org.flcit.springboot.web.async;
 
 import java.io.IOException;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
+import tools.jackson.databind.json.JsonMapper;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -26,8 +27,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.async.WebAsyncTask;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.flcit.commons.core.util.ThreadUtils;
 import org.flcit.springboot.web.async.annotation.WebAsync;
@@ -50,7 +49,7 @@ class TestAnnotationsResource {
     static final String GET_POOL_TIMEOUT_RESPONSE_STREAM_PATH = "/async/pool/timeout/response/stream";
 
     @Autowired
-    private ObjectMapper objectMapper;
+    private JsonMapper jsonMapper;
 
     @GetMapping(GET_POOL_NAME_RESPONSE_PATH)
     @WebAsync(PublicThreadPoolTaskExecutor.BEAN_NAME)
@@ -62,7 +61,7 @@ class TestAnnotationsResource {
     @WebAsync(PublicThreadPoolTaskExecutor.BEAN_NAME)
     public WebAsyncTask<Void> asyncPoolResponseNameStream(HttpServletResponse response) throws IOException {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        objectMapper.writeValue(response.getOutputStream(), RESPONSE);
+        jsonMapper.writeValue(response.getOutputStream(), RESPONSE);
         return WebAsyncTaskUtils.send();
     }
 
@@ -76,23 +75,23 @@ class TestAnnotationsResource {
     @WebAsync(executor = PublicThreadPoolTaskExecutor.class)
     public WebAsyncTask<Void> asyncPoolResponseExecutorStream(HttpServletResponse response) throws IOException {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        objectMapper.writeValue(response.getOutputStream(), RESPONSE);
+        jsonMapper.writeValue(response.getOutputStream(), RESPONSE);
         return WebAsyncTaskUtils.send();
     }
 
     @GetMapping(GET_POOL_TIMEOUT_RESPONSE_PATH)
     @WebAsync(value = PublicThreadPoolTaskExecutor.BEAN_NAME, timeout = 1000)
-    public WebAsyncTask<Response> asyncPoolTimeoutResponse() throws InterruptedException {
+    public WebAsyncTask<Response> asyncPoolTimeoutResponse() {
         ThreadUtils.sleep(10000);
         return WebAsyncTaskUtils.send(RESPONSE);
     }
 
     @GetMapping(GET_POOL_TIMEOUT_RESPONSE_STREAM_PATH)
     @WebAsync(value = PublicThreadPoolTaskExecutor.BEAN_NAME, timeout = 1000)
-    public WebAsyncTask<Void> asyncPoolResponseTimeoutStream(HttpServletResponse response) throws InterruptedException, IOException {
+    public WebAsyncTask<Void> asyncPoolResponseTimeoutStream(HttpServletResponse response) throws IOException {
         ThreadUtils.sleep(10000);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        objectMapper.writeValue(response.getOutputStream(), RESPONSE);
+        jsonMapper.writeValue(response.getOutputStream(), RESPONSE);
         return WebAsyncTaskUtils.send();
     }
 

@@ -41,7 +41,6 @@ import org.flcit.springboot.web.async.service.WebAsyncTaskService;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.springframework.beans.factory.BeanFactory;
-import org.springframework.core.task.AsyncListenableTaskExecutor;
 import org.springframework.core.task.AsyncTaskExecutor;
 import org.springframework.core.task.SimpleAsyncTaskExecutor;
 import org.springframework.web.context.request.async.WebAsyncTask;
@@ -155,7 +154,7 @@ class AspectWebAsyncTest implements MockitoBaseTest {
         assertInstanceOf(SimpleAsyncTaskExecutor.class, webAsyncTask.getExecutor());
         when(beanFactory.getBean(anyString(), eq(AsyncTaskExecutor.class))).thenReturn(new BasicAsyncTaskExecutor());
         webAsyncTask = getAspectWebAsync().activate(proceedingJoinPoint, WEB_ASYNC_TIMEOUT);
-        assertInstanceOf(AsyncListenableTaskExecutor.class, webAsyncTask.getExecutor());
+        assertInstanceOf(BasicAsyncTaskExecutor.class, webAsyncTask.getExecutor());
     }
 
     private AspectWebAsync getAspectWebAsync() {

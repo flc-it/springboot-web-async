@@ -32,9 +32,9 @@ class WebAsyncTaskUtilsTest {
         final WebAsyncTask<Void> webAsyncTask = WebAsyncTaskUtils.send();
         assertInstanceOf(WebAsyncTaskResponse.class, webAsyncTask);
         assertNull(((WebAsyncTaskResponse<?>) webAsyncTask).getResult());
-        assertThrows(IllegalStateException.class, () -> webAsyncTask.getCallable());
-        assertThrows(IllegalStateException.class, () -> webAsyncTask.getExecutor());
-        assertThrows(IllegalStateException.class, () -> webAsyncTask.getTimeout());
+        assertThrows(IllegalStateException.class, webAsyncTask::getCallable);
+        assertThrows(IllegalStateException.class, webAsyncTask::getExecutor);
+        assertThrows(IllegalStateException.class, webAsyncTask::getTimeout);
         assertThrows(IllegalStateException.class, () -> webAsyncTask.onCompletion(null));
         assertThrows(IllegalStateException.class, () -> webAsyncTask.onError(null));
         assertThrows(IllegalStateException.class, () -> webAsyncTask.onTimeout(null));
