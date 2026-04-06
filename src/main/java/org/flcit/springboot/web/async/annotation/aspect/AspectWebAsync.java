@@ -33,11 +33,8 @@ import org.flcit.springboot.web.async.configuration.WebAsyncTaskPool;
 import org.flcit.springboot.web.async.service.WebAsyncTaskService;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
-import org.springframework.core.task.AsyncListenableTaskExecutor;
 import org.springframework.core.task.AsyncTaskExecutor;
 import org.springframework.core.task.SimpleAsyncTaskExecutor;
-import org.springframework.core.task.support.TaskExecutorAdapter;
-import org.springframework.lang.Nullable;
 import org.springframework.web.context.request.async.WebAsyncTask;
 
 /**
@@ -50,7 +47,6 @@ public class AspectWebAsync implements BeanFactoryAware {
 
     private final Map<Method, AsyncTaskExecutor> executors = new ConcurrentHashMap<>(16);
 
-    @Nullable
     private BeanFactory beanFactory;
 
     private final WebAsyncTaskService webAsyncTaskService;
@@ -79,8 +75,8 @@ public class AspectWebAsync implements BeanFactoryAware {
             return null;
         } else if (webAsync.timeout() > 0) {
             return webAsync.timeout();
-        } else if (executor instanceof WebAsyncTaskPool) {
-            return ((WebAsyncTaskPool) executor).getTimeout();
+        } else if (executor instanceof WebAsyncTaskPool webAsyncTaskPool) {
+            return webAsyncTaskPool.getTimeout();
         }
         return null;
     }
@@ -94,9 +90,6 @@ public class AspectWebAsync implements BeanFactoryAware {
                      ObjectUtils.nullIfEquals(webAsync.executor(), AsyncTaskExecutor.class));
              if (executor == null) {
                  executor = new SimpleAsyncTaskExecutor();
-             }
-             if (!(executor instanceof AsyncListenableTaskExecutor)) {
-                 executor = new TaskExecutorAdapter(executor);
              }
              return executor;
         });

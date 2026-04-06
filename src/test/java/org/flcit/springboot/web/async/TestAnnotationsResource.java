@@ -18,7 +18,7 @@ package org.flcit.springboot.web.async;
 
 import java.io.IOException;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -82,14 +82,14 @@ class TestAnnotationsResource {
 
     @GetMapping(GET_POOL_TIMEOUT_RESPONSE_PATH)
     @WebAsync(value = PublicThreadPoolTaskExecutor.BEAN_NAME, timeout = 1000)
-    public WebAsyncTask<Response> asyncPoolTimeoutResponse() throws InterruptedException {
+    public WebAsyncTask<Response> asyncPoolTimeoutResponse() {
         ThreadUtils.sleep(10000);
         return WebAsyncTaskUtils.send(RESPONSE);
     }
 
     @GetMapping(GET_POOL_TIMEOUT_RESPONSE_STREAM_PATH)
     @WebAsync(value = PublicThreadPoolTaskExecutor.BEAN_NAME, timeout = 1000)
-    public WebAsyncTask<Void> asyncPoolResponseTimeoutStream(HttpServletResponse response) throws InterruptedException, IOException {
+    public WebAsyncTask<Void> asyncPoolResponseTimeoutStream(HttpServletResponse response) throws IOException {
         ThreadUtils.sleep(10000);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         objectMapper.writeValue(response.getOutputStream(), RESPONSE);

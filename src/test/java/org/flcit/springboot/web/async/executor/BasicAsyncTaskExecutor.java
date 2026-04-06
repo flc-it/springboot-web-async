@@ -25,10 +25,7 @@ public final class BasicAsyncTaskExecutor implements AsyncTaskExecutor {
 
     @Override
     public void execute(Runnable task) {
-    }
-
-    @Override
-    public void execute(Runnable task, long startTimeout) {
+        // Empty
     }
 
     @Override
